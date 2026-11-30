@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.0]
+
+### 2026-11-30
+
+- Feature: `IONGLOCLocationButtonRegistry.unregister(controller)`, for the host plugin to call when it is destroyed, so the location button no longer keeps the plugin in memory. Requires `io.ionic.libs:ionnativeislands-android:1.1.0`.
+
 ## [4.0.1]
 
 ### 2026-11-30
