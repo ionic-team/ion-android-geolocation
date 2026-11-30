@@ -50,6 +50,9 @@ below).
 
 The component emits `grant`, `position`, and `buttonError` events.
 
+When the host plugin is destroyed, it calls `IONGLOCLocationButtonRegistry.unregister(controller)`,
+so the registration no longer holds onto it. A controller registered since stays registered.
+
 ### Requirements
 
 Since version 4.0.0, the library ships as a single AAR that includes the Location Button, so it requires:
