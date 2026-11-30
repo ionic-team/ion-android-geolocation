@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-11-30
 
-- Fix: Location button no longer crashes the app on invalid layout data, and a press is cancelled when the button leaves the screen mid-tap. Uses `io.ionic.libs:ionnativeislands-android:1.0.1`.
+- Chore: Update `io.ionic.libs:ionnativeislands-android` to 1.0.1, so the location button no longer crashes the app on invalid layout data, and a press is cancelled when the button leaves the screen mid-tap.
 
 ## [4.0.0]
 
