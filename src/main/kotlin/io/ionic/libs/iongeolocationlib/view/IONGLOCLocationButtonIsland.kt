@@ -2,8 +2,10 @@ package io.ionic.libs.iongeolocationlib.view
 
 import android.app.Activity
 import android.graphics.Color
+import android.graphics.Outline
 import android.os.Build
 import android.view.View
+import android.view.ViewOutlineProvider
 import android.widget.FrameLayout
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,12 +18,14 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
 import androidx.core.locationbutton.compose.LocationButton
+import androidx.core.locationbutton.compose.LocationButtonDefaults
 import androidx.core.locationbutton.compose.LocationButtonTextType
 import io.ionic.libs.iongeolocationlib.controller.IONGLOCController
 import io.ionic.libs.iongeolocationlib.model.IONGLOCException
 import io.ionic.libs.iongeolocationlib.model.IONGLOCLocationResult
 import io.ionic.libs.ionnativeislandslib.NativeIsland
 import io.ionic.libs.ionnativeislandslib.NativeIslandEventEmitting
+import kotlin.math.roundToInt
 
 internal class IONGLOCLocationButtonIsland(
     private val activity: Activity,
@@ -137,7 +141,7 @@ internal class IONGLOCLocationButtonIsland(
                 }
             }
         }
-    }
+    }.apply { outlineProvider = ButtonOutline() }
 
     override val view: View get() = buttonHost
 
@@ -178,6 +182,23 @@ internal class IONGLOCLocationButtonIsland(
         timeout?.let { delegate.timeout = it }
         maximumAge?.let { delegate.maximumAge = it }
         enableLocationFallback?.let { delegate.enableLocationManagerFallback = it }
+    }
+
+    /**
+     * The button inside its clickable padding, which the system leaves transparent: Native Islands
+     * cuts the button's surface to this shape while the page covers it.
+     */
+    private inner class ButtonOutline : ViewOutlineProvider() {
+        override fun getOutline(view: View, outline: Outline) {
+            val density = view.resources.displayMetrics.density
+            // The default clickable padding is the same on every side.
+            val inset = (LocationButtonDefaults.clickablePadding.calculateTopPadding().value * density).roundToInt()
+            val width = view.width - 2 * inset
+            val height = view.height - 2 * inset
+            if (width <= 0 || height <= 0) return outline.setEmpty()
+            val radius = minOf(config.cornerRadius * density, minOf(width, height) / 2f)
+            outline.setRoundRect(inset, inset, view.width - inset, view.height - inset, radius)
+        }
     }
 
     private fun Map<String, Any?>.string(name: String): String? {
