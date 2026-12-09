@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.1]
+
+### 2026-12-09
+
+- Fix: Native Islands 1.2.0 lowers the location button below the window while the page covers it, so a sidebar or a backdrop cuts and dims it and a covered tap does not reach it. The button gives Native Islands its shape inside the clickable padding, which would otherwise show black. Requires `io.ionic.libs:ionnativeislands-android:1.2.0`.
+
 ## [4.1.0]
 
 ### 2026-11-30
