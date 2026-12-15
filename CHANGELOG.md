@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.2]
+
+### 2026-12-15
+
+- Fix: Native Islands 1.2.1 keeps the location button steady while a sidebar or a backdrop moves it under the WebView: it no longer grows by 2 px, and no dark ring or white frame shows around it. Requires `io.ionic.libs:ionnativeislands-android:1.2.1`.
+- Fix: the location button sits over its element in right-to-left languages, and an app that shows it on a later screen no longer shows it over the first screen at launch (Native Islands 1.2.1).
+
 ## [4.1.1]
 
 ### 2026-12-09
