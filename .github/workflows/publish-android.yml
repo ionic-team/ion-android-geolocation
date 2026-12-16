@@ -42,7 +42,7 @@ jobs:
     # Separate job so only this one gets contents: write; the Gradle build above keeps a read-only token.
     # If the release fails, "Re-run failed jobs" retries it without republishing to Maven Central.
     needs: publish-android
-    if: needs.publish-android.outputs.published == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next')
+    if: needs.publish-android.outputs.published == 'true' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next' || github.ref == 'refs/heads/3.x')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -72,6 +72,11 @@ jobs:
           fi
           if [[ "$VERSION" == *-* ]]; then
             args+=(--prerelease)
+          fi
+
+          # Maintenance-branch releases must not take the "Latest" badge from the main line
+          if [[ "$GITHUB_REF" == refs/heads/3.x ]]; then
+            args+=(--latest=false)
           fi
 
           gh release create "$VERSION" "${args[@]}"
