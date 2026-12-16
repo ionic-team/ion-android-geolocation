@@ -2,6 +2,11 @@
 
 The `ion-android-geolocation` is a library built using `Kotlin` that provides geolocation features for Android applications.
 
+**Active branches:**
+
+- `main` for the current active major version. PRs should go here.
+- `3.x` for the version 3 of the native library, consumed by [Capacitor 8 line](https://github.com/ionic-team/capacitor-geolocation/tree/8.x). Bugfixes from `main` should be backported / cherry-picked here. New features may be backported, in a case-by-case basis.
+
 The `IONGLOCController` class provides the main features of the Library, which are:
 - obtaining the location/position of the device a single time;
 - adding a watch to obtain periodic location updates;

@@ -22,5 +22,6 @@
 <!--- Go over all the following items and put an `x` in all the boxes that apply -->
 - [ ] Code follows code style of this project
 - [ ] CHANGELOG.md file is correctly updated
+- [ ] Changes require port for `3.x` branch (consumed by [Capacitor 8 line](https://github.com/ionic-team/capacitor-geolocation/tree/8.x))
 - [ ] Changes require an update to the documentation
 	- [ ] Documentation has been updated accordingly
